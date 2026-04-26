@@ -15,9 +15,14 @@ jobs:
 
  run-pipeline:
   runs-on: ubuntu-latest
+  needs: build
   steps:
+   - name: Checkout repository
+     uses: actions/checkout@v4
+   - name: Build docker image
+     run: docker build -t ml-project .
    - name: Run container
      run: docker run ml-project
 
-  - name: Upload model
-    run: python upload_model.py
+   - name: Upload model
+     run: python upload_model.py
