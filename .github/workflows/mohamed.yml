@@ -1,0 +1,23 @@
+name: ML Docker Pipeline #missing :
+on:
+ push:
+  branches:
+   main #yaml indetnation error 
+jobs:
+ build:
+  runs-on: ubuntu-latest #missing :
+  steps: #indetnation error
+   - name: Checkout repository
+     uses: actions/checkout@v4
+
+   - name: Build docker image
+     run: docker build -t ml-project . #worng syntax 
+
+ run-pipeline:
+  runs-on: ubuntu-latest
+  steps:
+   - name: Run container
+     run: docker run ml-project
+
+  - name: Upload model
+    run: python upload_model.py
