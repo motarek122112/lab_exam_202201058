@@ -21,13 +21,9 @@ jobs:
      uses: actions/checkout@v4
    - name: Build docker image
      run: docker build -t ml-project . #missing build here because every job run on new machine
-   - name: fetch data 
-     run: docker run ml-project python fetch_data.py #add fetch.py because it was missing 
-   - name: Run container
-     run: docker run ml-project python train.py #indentation error
-   - name: Upload model
-     run: docker run ml-project python upload_model.py #indetnation error 
-     #required order fetch ,train , upload 
+   - name: run full pipeline
+     run: docker run ml-project sh -c" python fetch_data.py && python train.py && python upload_model.py"
+     #run full pipelin in order in one conatiner because it was run in 3 conatiners so we order them correctly in one conatiner 
 #difference between RUN and CMD 
 #1) RUN executes during image build time used for installing dependcies and packages)
-#2) cmd executes during conatiner tie it is the default command when conatiner starts (run the app)
+#2) cmd executes during conatiner it is the default command when conatiner starts (run the app)
