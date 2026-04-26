@@ -1,28 +1,33 @@
-name: ML Docker Pipeline #missing :
+name: ML Docker Pipeline #missing : colon
 on:
  push:
   branches:
-   main #yaml indetnation error 
+   - main #yaml indetnation error 
 jobs:
- build:
-  runs-on: ubuntu-latest #missing :
+ build: #indetantion error wrong structure
+  runs-on: ubuntu-latest #missing : colon
   steps: #indetnation error
    - name: Checkout repository
      uses: actions/checkout@v4
 
    - name: Build docker image
-     run: docker build -t ml-project . #worng syntax 
+     run: docker build -t ml-project . #worng syntax command wrong
 
  run-pipeline:
   runs-on: ubuntu-latest
-  needs: build
+  needs: build #need need to be connected with first job so make it start only after first job finish successfuly
   steps:
-   - name: Checkout repository
+   - name: Checkout repository #missing chechkout and indentation error of steps structure
      uses: actions/checkout@v4
    - name: Build docker image
-     run: docker build -t ml-project .
+     run: docker build -t ml-project . #missing build here because every job run on new machine
+   - name: fetch data 
+     run: docker run ml-project python fetch_data.py #add fetch.py because it was missing 
    - name: Run container
-     run: docker run ml-project
-
+     run: docker run ml-project python train.py #indentation error
    - name: Upload model
-     run: python upload_model.py
+     run: docker run ml-project python upload_model.py #indetnation error 
+     #required order fetch ,train , upload 
+#difference between RUN and CMD 
+#1) RUN executes during image build time used for installing dependcies and packages)
+#2) cmd executes during conatiner tie it is the default command when conatiner starts (run the app)
